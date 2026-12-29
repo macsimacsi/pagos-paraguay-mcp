@@ -2,7 +2,7 @@
 ---
 bancard:
   version: 0.1.0
-  commit: 9f0ca30e07992f5e4c8babb8f375aa1cb769108f
+  commit: 98e59640cfde23b60c100523acdceb74155756eb
 pagopar:
   version: 0.1.0
   commit: 00a5c732a6e668a88a33bcfd752bb54372fc1b45

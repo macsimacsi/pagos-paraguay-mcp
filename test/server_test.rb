@@ -85,6 +85,12 @@ class ServerTest < Minitest::Test
     [full, basic].each { |text| assert_includes text, "config/initializers/bancard.rb`" }
   end
 
+  def test_setup_installs_each_gem_from_where_it_is_published
+    assert_match(/^gem "bancard-rails"$/, call_tool("generar_configuracion", pasarela: "bancard").first)
+    assert_match(%r{^gem "pagopar-rails", github: "macsimacsi/pagopar-rails"$},
+                 call_tool("generar_configuracion", pasarela: "pagopar").first)
+  end
+
   def test_review_reports_errors_as_text
     text, error = call_tool("revisar_integracion", ruta: "/no/existe")
 

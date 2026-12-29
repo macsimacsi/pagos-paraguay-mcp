@@ -24,7 +24,6 @@ module PagosParaguayMcp
     # Cada subclase define: name, notices_page, hosts, manual_steps, comparison y checks_class.
     def key = name.downcase
     def gem_name = "#{key}-rails"
-    def repository = "macsimacsi/#{gem_name}"
     def mount_line = %(mount #{name}::Engine => "/#{key}")
 
     def docs
