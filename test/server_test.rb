@@ -49,7 +49,7 @@ class ServerTest < Minitest::Test
   end
 
   def test_reads_a_page
-    text, error = call_tool("leer_documentacion", pasarela: "pagopar", pagina: "notificaciones.md")
+    text, error = call_tool("leer_documentacion", pasarela: "pagopar", pagina: "notificaciones.md#el-token")
 
     refute error
     assert_match(/El token no firma el pago/, text)

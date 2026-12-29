@@ -15,17 +15,8 @@ module DocsSync
   RESTRICTED = /\b\d{4}\ \d{4}\ \d{4}\ \d{4}\b|\bterminada\ en\ \d{4}|
                 \b(?!203\.0\.113\.|198\.51\.100\.|127\.|10\.)(?:\d{1,3}\.){3}\d{1,3}\b/x
 
-  # Errores conocidos de la documentación. En staging, el 28/12/2026, Bancard informó un rechazo con
-  # response "S" y response_code "51". Cuando la gema lo corrija, estas líneas dejan de encontrar algo: borralas.
-  CORRECTIONS = [
-    ['es aprobado, `"N"` es rechazado (el motivo está en `response_description`).',
-     'es aprobado. Cualquier otro resultado es un rechazo: `"N"`, o `"S"` con otro código, como `"51"` por fondos ' \
-     'insuficientes. `"S"` significa que Bancard procesó el pago, no que lo aprobó. El motivo está en ' \
-     "`response_description` y `extended_response_description`."],
-    ['Para probar un rechazo, cambiá `response` a `"N"` y `response_code` a otro valor.',
-     'Para probar un rechazo, cambiá `response_code` a otro valor, como `"51"`. Probalo con `response` en `"N"` y ' \
-     'también en `"S"`, porque Bancard puede mandar los dos.']
-  ].freeze
+  # Errores conocidos que la gema todavía no corrigió: pares de texto y reemplazo.
+  CORRECTIONS = [].freeze
 
   module_function
 

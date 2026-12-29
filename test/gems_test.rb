@@ -33,8 +33,8 @@ class GemsTest < Minitest::Test
 
   # "S" con otro código también es un rechazo.
   def test_docs_do_not_say_that_only_n_is_a_rejection
-    assert_includes DocsSync.read("#{DocsSync::ROOT}/bancard/tarjetas.md"), '`"S"` con otro código'
-    refute_includes DocsSync.read("#{DocsSync::ROOT}/bancard/tarjetas.md"), '`"N"` es rechazado'
+    assert_match(/^\| `"S"` \| otro.*\| Rechazado \|$/, DocsSync.read("#{DocsSync::ROOT}/bancard/tarjetas.md"))
+    assert_includes Bancard::Confirmation.public_instance_methods, :rejected?
   end
 
   def test_sync_fails_if_restricted_data_remains

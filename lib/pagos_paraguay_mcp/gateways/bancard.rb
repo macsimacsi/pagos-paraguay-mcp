@@ -63,7 +63,7 @@ module PagosParaguayMcp
         project.matches(/\bresponse(?:["']\]|\b)\s*==\s*["'](?<value>[SN])["']/).each do |match|
           next if !match.file.raw.match?(/\bBancard\b|shop_process_id|confirmation/) || response_code_near?(match)
 
-          add :error, response_message(match.data[:value]), at: match, page: "tarjetas"
+          add :error, response_message(match.data[:value]), at: match, page: "confirmaciones"
         end
       end
 
@@ -113,7 +113,7 @@ module PagosParaguayMcp
             "`response_code` \"00\", o usá `approved?`."
         else
           "Un rechazo no siempre es `response` \"N\": también puede ser \"S\" con un `response_code` distinto de " \
-            "\"00\", y ese pago quedaría pendiente."
+            "\"00\", y ese pago quedaría pendiente. Usá `rejected?`."
         end
       end
     end
