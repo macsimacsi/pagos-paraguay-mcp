@@ -51,7 +51,7 @@ module PagosParaguayMcp
 
         ```ruby
         # Gemfile
-        gem "#{@gateway.gem_name}", github: "#{@gateway.repository}"
+        #{gemfile_line}
         ```
 
         ```sh
@@ -65,6 +65,11 @@ module PagosParaguayMcp
         #{@gateway.mount_line}
         ```
       TEXT
+    end
+
+    # Sale de la documentación: cambia sola cuando una gema se publica en RubyGems.
+    def gemfile_line
+      @gateway.docs.page("inicio-rapido").body[/^gem "#{@gateway.gem_name}".*$/]
     end
 
     def render(block)
