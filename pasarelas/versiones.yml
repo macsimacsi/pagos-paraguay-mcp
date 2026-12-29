@@ -1,0 +1,8 @@
+# Generado por `rake docs:sync`. No lo edites.
+---
+bancard:
+  version: 0.1.0
+  commit: 5bf1adb3bce4b7728e7ed8bed9a4c31cd4eec8b2
+pagopar:
+  version: 0.1.0
+  commit: 00a5c732a6e668a88a33bcfd752bb54372fc1b45

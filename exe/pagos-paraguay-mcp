@@ -1,0 +1,14 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require "pagos_paraguay_mcp"
+
+case ARGV.first
+when "--version", "-v"
+  puts PagosParaguayMcp::VERSION
+when nil
+  PagosParaguayMcp.start
+else
+  warn "Uso: pagos-paraguay-mcp [--version]\nSin argumentos abre el servidor MCP por stdio."
+  exit 1
+end
