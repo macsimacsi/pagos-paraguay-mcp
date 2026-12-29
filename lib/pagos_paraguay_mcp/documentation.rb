@@ -83,8 +83,10 @@ module PagosParaguayMcp
       @pages ||= Dir[File.join(@directory, "*.md")].map { |file| parse(file) }
     end
 
+    # Acepta el nombre o un enlace, como `errores.md#sintomas`.
     def page(id)
-      pages.find { |page| page.id == id.to_s.delete_suffix(".md") }
+      name = id.to_s.sub(/#.*\z/, "").delete_suffix(".md")
+      pages.find { |page| page.id == name }
     end
 
     def sections
